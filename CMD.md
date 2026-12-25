@@ -296,7 +296,7 @@ python dreamerv3/main.py \
 
 # Lite3 训练
 
-官方 Lite3 MJCF 不包含在本仓库中。默认从仓库上级目录的 `deep_robotics_model/Lite3/mjcf/Lite3.xml` 加载；也可通过 `--env.lite3.xml` 指定路径。导出依赖见 `requirements-export.txt`。
+各类机器人 MJCF 放在 `embodied/mjcf/<robot>/`。当前 Lite3 模型为 `embodied/mjcf/lite3/Lite3.xml`，网格在 `embodied/mjcf/lite3/meshes/`，许可证为 BSD 3-Clause。默认从该路径加载；也可通过 `--env.lite3.xml` 指定路径。导出依赖见 `requirements-export.txt`。
 
 ## 指定GPU 与 Train Ratio 256
 

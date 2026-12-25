@@ -14,14 +14,16 @@ class Lite3(embodied.Env):
                  for joint in ('HipX', 'HipY', 'Knee'))
   Q0 = np.tile([0., -.65, 1.30], 4)
   SCALE = np.tile([.125, .25, .25], 4)
+  # Official Lite3 max torque: HipX/HipY 24 Nm, Knee 36 Nm.
+  TORQUE_LIMIT = np.tile([24., 24., 36.], 4)
   DT = .020
 
   def __init__(self, task, xml='', speed=.5, length=1000,
                trajectory_dir='', checkpoint=''):
     if task != 'walk' or length < 1 or not np.isfinite(speed) or speed <= 0:
       raise ValueError((task, speed, length))
-    default = Path(__file__).resolve().parents[3] / 'deep_robotics_model'
-    path = Path(xml).expanduser() if xml else default / 'Lite3/mjcf/Lite3.xml'
+    path = Path(xml).expanduser() if xml else (
+        Path(__file__).resolve().parents[1] / 'mjcf' / 'lite3' / 'Lite3.xml')
     if not path.is_file():
       raise FileNotFoundError(f'{path} missing. Set --env.lite3.xml /path/to/Lite3.xml')
     self.model = m = mj.MjModel.from_xml_path(str(path.resolve()))
@@ -38,7 +40,10 @@ class Lite3(embodied.Env):
       raise ValueError('Expected official Lite3 model with 12 ordered unit-gear motors')
     self._q, self._v = m.jnt_qposadr[ids], m.jnt_dofadr[ids]
     self._base = m.joint('floating_base').qposadr.item()
-    self._lo, self._hi = m.actuator_ctrlrange.T
+    # Keep the vendor XML unchanged; enforce hardware limits on the loaded model.
+    m.actuator_ctrlrange[:] = np.stack(
+        [-self.TORQUE_LIMIT, self.TORQUE_LIMIT], axis=-1)
+    self._lo, self._hi = -self.TORQUE_LIMIT, self.TORQUE_LIMIT
     self._cmd = np.array([speed, 0., 0.])
     self._length = int(length)
     self._done = True
