@@ -1,0 +1,6 @@
+---
+description: A100 训练 AI 协作规范
+alwaysApply: true
+---
+
+开始任务前阅读 AGENTS.md 与 docs/AI_WORKFLOW.md，使用 /chatgpt-task、/chatgpt-report。仅在用户授权范围内工作；训练、GPU、共享环境和公开信息均遵循协作规范。报告由 station 审核回传。
