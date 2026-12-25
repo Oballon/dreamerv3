@@ -214,7 +214,7 @@ python -c 'import uvicorn; uvicorn.run("scope_viewer.server:app", host="127.0.0.
 
 ```bash
 ssh -N -L 8000:127.0.0.1:8000 \
-    -p 7004 blpan@dzhou.ltd
+    -p <port> <user>@<train-host>
 ```
 
 浏览器访问：http://localhost:8000
@@ -294,7 +294,9 @@ python dreamerv3/main.py \
 - `log_every 0` 让评估循环每次检查都写出已聚合的数据，适合短视频。Scope 编码帧率未必等于仿真控制频率，分析步频前先核对。
 
 
-# Lite3 训练 
+# Lite3 训练
+
+官方 Lite3 MJCF 不包含在本仓库中。默认从仓库上级目录的 `deep_robotics_model/Lite3/mjcf/Lite3.xml` 加载；也可通过 `--env.lite3.xml` 指定路径。导出依赖见 `requirements-export.txt`。
 
 ## 指定GPU 与 Train Ratio 256
 
@@ -402,12 +404,12 @@ python lite3_eval_onnx.py \
 迁移至 Station 上, 在 Station 上编译验证 Sim2Sim
 
 ```bash
-cd /data/quadruped/projects/Lite3_rl_deploy
+cd /path/to/Lite3_rl_deploy
 
 mkdir -p policy/dreamerv3
 
-scp -P 7004 \
-    blpan@dzhou.ltd:~/quadruped/logs/dreamerv3/models/lite3_walk_r256.onnx \
+scp -P <port> \
+    <user>@<train-host>:~/quadruped/logs/dreamerv3/models/lite3_walk_r256.onnx \
     policy/dreamerv3/
 ```
 
@@ -420,7 +422,7 @@ conda create -n lite3_sim python=3.11 -y
 
 conda activate lite3_sim
 
-cd /data/quadruped/projects/Lite3_rl_deploy
+cd /path/to/Lite3_rl_deploy
 
 pip install -r requirements-dreamer-sim.txt
 
@@ -430,7 +432,7 @@ pip check
 ## 编译仿真程序
 
 ```bash
-cd /data/quadruped/projects/Lite3_rl_deploy
+cd /path/to/Lite3_rl_deploy
 
 cmake -S . -B build-sim \
     -DBUILD_PLATFORM=x86 \
@@ -452,7 +454,7 @@ conda activate lite3_sim
 
 python interface/robot/simulation/dreamer_sim2sim.py \
     --model policy/dreamerv3/lite3_walk_r256.onnx \
-    --xml /data/quadruped/projects/deep_robotics_model/Lite3/mjcf/Lite3.xml \
+    --xml /path/to/Lite3.xml \
     --episodes 5
 ```
 
@@ -463,7 +465,7 @@ python interface/robot/simulation/dreamer_sim2sim.py \
 ```bash
 python interface/robot/simulation/dreamer_state_sim.py \
     --model policy/dreamerv3/lite3_walk_r256.onnx \
-    --xml /data/quadruped/projects/deep_robotics_model/Lite3/mjcf/Lite3.xml \
+    --xml /path/to/Lite3.xml \
     --episodes 2 \
     --steps 1000
 ```
