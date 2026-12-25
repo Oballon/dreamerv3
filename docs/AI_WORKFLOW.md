@@ -7,7 +7,11 @@
 3. 需要汇报时执行 /chatgpt-report，或直接生成中文结果摘要，用户交给 ChatGPT。
 4. ChatGPT 负责科研分析、关键技术判断、跨仓库证据整合和按需代码审查；用户决定下一步。Cursor 可直接接续，不需要新 Issue。
 
-本仓库负责训练、算法与评估；Lite3 部署仓库为 [Oballon/DreamerV3_deploy](https://github.com/Oballon/DreamerV3_deploy)。 station 为统一交互终端。正常调试与报告不依赖 GitHub 网络；代码发布沿用原生 Git，公开发布和合并由用户确认。GitHub 凭据留在 station。
+本仓库负责训练、算法与评估；Lite3 部署仓库为 [Oballon/DreamerV3_deploy](https://github.com/Oballon/DreamerV3_deploy)。 station 为统一交互终端。正常调试与报告不依赖 GitHub 网络；代码发布沿用原生 Git，默认在 `main` 开发、提交；仅大规模、并行或需隔离调试时创建旁支。公开发布和合并由用户确认。GitHub 凭据留在 station。
+
+## 分支管理
+
+`main` 是唯一长期主分支。临时分支完成后，在确认其独有成果已纳入 main 或安全保留后清理；包含未合并科研成果的本地分支不视为冗余，不自动删除。正常提交无需 PR，不改变已有未提交工作，不强制推送。
 
 ## 汇报
 
