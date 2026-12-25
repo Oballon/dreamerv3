@@ -5,3 +5,10 @@ __pycache__/
 *.egg-info
 MUJOCO_LOG.TXT
 ;
+
+# 本地协作报告、日志和敏感配置
+logs/
+.env
+.env.*
+*.pem
+*.key
