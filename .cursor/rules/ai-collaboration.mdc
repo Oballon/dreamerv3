@@ -1,6 +1,6 @@
 ---
-description: A100 训练 AI 协作规范
+description: A100 自主开发与按需汇报
 alwaysApply: true
 ---
 
-开始任务前阅读 AGENTS.md 与 docs/AI_WORKFLOW.md，使用 /chatgpt-task、/chatgpt-report。仅在用户授权范围内工作；训练、GPU、共享环境和公开信息均遵循协作规范。报告由 station 审核回传。
+遵循 AGENTS.md 和 docs/AI_WORKFLOW.md。根据用户当前目标自主开发调试，不等待 Issue、/chatgpt-task 或 ChatGPT 逐步审批；按需使用 /chatgpt-report 输出简洁中文结果。保留必要安全保护、权限、历史证据及敏感数据边界。
