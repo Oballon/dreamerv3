@@ -244,9 +244,9 @@ def plot_runs(df, stats, args):
 
   legend(fig, adjust=True, ncol=args.legendcols or min(4, cols, len(axes)))
 
-  outdir = elements.Path(args.outdir) / elements.Path(args.indirs[0]).stem
+  outdir = elements.Path(args.outdir)
   outdir.mkdir()
-  filename = outdir / 'curves.png'
+  filename = outdir / args.filename
   fig.savefig(filename, dpi=150)
   print('Saved', filename)
 
@@ -396,6 +396,7 @@ if __name__ == '__main__':
   main(elements.Flags(
       pattern='**/scores.jsonl',
       indirs=[''],
+      filename='curves.png',
       outdir='',
       methods='.*',
       tasks='.*',

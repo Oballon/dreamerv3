@@ -220,6 +220,7 @@ def make_env(config, index, **overrides):
       'dm': 'embodied.envs.from_dmenv:FromDM',
       'crafter': 'embodied.envs.crafter:Crafter',
       'dmc': 'embodied.envs.dmc:DMC',
+      'lite3': 'embodied.envs.lite3:Lite3',
       'atari': 'embodied.envs.atari:Atari',
       'atari100k': 'embodied.envs.atari:Atari',
       'dmlab': 'embodied.envs.dmlab:DMLab',
@@ -238,6 +239,11 @@ def make_env(config, index, **overrides):
     ctor = getattr(module, cls)
   kwargs = config.env.get(suite, {})
   kwargs.update(overrides)
+  if suite == 'lite3' and kwargs.pop('record_trajectory', False):
+    if config.script != 'eval_only':
+      raise ValueError('Lite3 trajectory recording requires --script eval_only')
+    kwargs['trajectory_dir'] = str(elements.Path(config.logdir) / f'env{index}')
+    kwargs['checkpoint'] = str(config.run.from_checkpoint)
   if kwargs.pop('use_seed', False):
     kwargs['seed'] = hash((config.seed, index)) % (2 ** 32 - 1)
   if kwargs.pop('use_logdir', False):
